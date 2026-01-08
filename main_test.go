@@ -2,42 +2,28 @@ package main
 
 // Пишите тесты в этом файле
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+)
 
 func TestGenerateRandomElements(t *testing.T) {
 	data := generateRandomElements(0)
-	if len(data) != 0 {
-		t.Error("expected 0 lenght slice")
-	}
+	assert.Len(t, data, 0)
 
 	data = generateRandomElements(3)
-	if len(data) != 3 {
-		t.Error("wrong slice lenght")
-	}
+	assert.Len(t, data, 3)
 }
 
 func TestMaximum(t *testing.T) {
-	if maximum([]int{}) != 0 {
-		t.Error("expected 0 for an empty slice")
-	}
-
-	if maximum([]int{5}) != 5 {
-		t.Error("wrong one element maximum")
-	}
-
-	if maximum([]int{1, 5, 2, 3, 4}) != 5 {
-		t.Error("wrong maximum number")
-	}
+	assert.Equal(t, 0, maximum([]int{}))
+	assert.Equal(t, 5, maximum([]int{5}))
+	assert.Equal(t, 5, maximum([]int{1, 5, 2, 3, 4}))
 }
 
 func TestMaxChunks(t *testing.T) {
 	data := []int{1, 5, 2, 3, 4}
-	m := maxChunks(data)
-	if m != 5 {
-		t.Error("wrong maximum number in chunks", "expected", 5, "receieved", m)
-	}
-
-	if maxChunks([]int{}) != 0 {
-		t.Error("expected 0 for an empty slice")
-	}
+	assert.Equal(t, 5, maxChunks(data))
+	assert.Equal(t, 0, maxChunks([]int{}))
 }

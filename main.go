@@ -22,9 +22,8 @@ func generateRandomElements(size int) []int {
 	src := rand.NewSource(time.Now().Unix())
 	data := make([]int, size)
 	for i := range size {
-		randomNumber := src.Int63()
-		data[i] = int(randomNumber%100_000_000 + 1)
-		//fmt.Println(data[i])
+		data[i] = int(src.Int63())
+
 	}
 	return data
 }
@@ -55,7 +54,6 @@ func maxChunks(data []int) int {
 		oneChunk++
 	}
 	sliceMaxValues := make([]int, CHUNKS)
-	var muSliceMaxValues sync.Mutex
 
 	var wg sync.WaitGroup
 	threads := min(len(data), CHUNKS)
@@ -70,8 +68,6 @@ func maxChunks(data []int) int {
 
 			m := maximum(slice)
 
-			muSliceMaxValues.Lock()
-			defer muSliceMaxValues.Unlock()
 			sliceMaxValues[chnum] = m
 		}(i, data[first:last])
 	}
